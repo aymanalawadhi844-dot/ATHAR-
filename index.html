@@ -3393,7 +3393,7 @@
 .admin-help{color:var(--text-secondary);border:1px solid var(--border-gold);border-radius:8px;padding:10px 12px;margin-bottom:12px}
 @media(max-width:480px){.header-actions{gap:4px}.site-header .icon-btn{width:38px;min-width:38px}.site-header .container{padding-inline:8px}.fab-text{display:none}}
   </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 <body>
   <!-- Toast Container -->
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
@@ -6056,10 +6056,10 @@
                 '<div class="admin-img-picker">' +
                   '<div class="admin-img-top">' +
                     '<img id="ap-img-preview" src="' + escapeHtml(apCurrentImg) + '" alt="معاينة صورة العطر" style="width:48px;height:44px;border-radius:8px;object-fit:cover;border:1px solid rgba(212,163,89,0.45);background:var(--bg-void);flex-shrink:0;" ' + imgFallbackAttr() + ' />' +
-                    '<label class="btn btn-install-pwa btn-sm" for="ap-img-file" style="position:relative;overflow:hidden;cursor:pointer;">' +
-                      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="pointer-events:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
-                      '<span style="pointer-events:none;">رفع صورة من الجهاز</span>' +
-                      '<input type="file" id="ap-img-file" accept="image/*" aria-label="رفع صورة من الجهاز" style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;z-index:2;font-size:0;pointer-events:auto;" />' +
+                    '<label class="btn btn-install-pwa btn-sm" style="cursor:pointer;">' +
+                      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
+                      '<span>رفع صورة من الجهاز</span>' +
+                      '<input type="file" id="ap-img-file" accept="image/*" style="display:none;" />' +
                     '</label>' +
                   '</div>' +
                   '<div class="admin-img-url-wrap">' +
@@ -6157,12 +6157,10 @@
 
         if (apImgFile) {
           apImgFile.addEventListener('change', function (e) {
-            var inputEl = e.currentTarget || apImgFile;
-            var file = inputEl.files && inputEl.files[0];
+            var file = e.target.files && e.target.files[0];
             if (!file) return;
             if (apImgStatus) apImgStatus.textContent = 'جارٍ تجهيز الصورة...';
             compressUploadedImage(file, 1000, function (dataUri) {
-              inputEl.value = '';
               if (!dataUri) {
                 if (apImgStatus) apImgStatus.textContent = '';
                 showToast('تعذر قراءة الصورة المختارة');
@@ -6905,10 +6903,10 @@
               '<div class="admin-img-picker">' +
                 '<div class="admin-img-top">' +
                   '<img id="hs-img-preview" class="slide-img-preview" src="' + escapeHtml(hsCurrentImg) + '" alt="معاينة الصورة" ' + imgFallbackAttr() + ' />' +
-                  '<label class="btn btn-install-pwa btn-sm" for="hs-img-file" style="position:relative;overflow:hidden;cursor:pointer;">' +
-                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="pointer-events:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
-                    '<span style="pointer-events:none;">رفع صورة من الجهاز</span>' +
-                    '<input type="file" id="hs-img-file" accept="image/*" aria-label="رفع صورة من الجهاز" style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;z-index:2;font-size:0;pointer-events:auto;" />' +
+                  '<label class="btn btn-install-pwa btn-sm" style="cursor:pointer;">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
+                    '<span>رفع صورة من الجهاز</span>' +
+                    '<input type="file" id="hs-img-file" accept="image/*" style="display:none;" />' +
                   '</label>' +
                 '</div>' +
                 '<div class="admin-img-url-wrap">' +
@@ -6990,11 +6988,9 @@
 
         if (hsFileInput) {
           hsFileInput.addEventListener('change', function (e) {
-            var inputEl = e.currentTarget || hsFileInput;
-            var file = inputEl.files && inputEl.files[0];
+            var file = e.target.files && e.target.files[0];
             if (!file) return;
             compressUploadedImage(file, 960, function (dataUri) {
-              inputEl.value = '';
               if (!dataUri) {
                 showToast('تعذر قراءة الصورة المختارة');
                 return;
